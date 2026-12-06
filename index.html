@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AccessibleModal — Reusable Vanilla JS Modal Component</title>
+  <link rel="stylesheet" href="css/demo.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard-only users -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Vanilla JS UI Component</p>
+      <h1>AccessibleModal System</h1>
+      <p class="subtitle">
+        A reusable, zero-dependency, WAI-ARIA compliant modal dialog component with
+        focus trapping, keyboard navigation, responsive bottom-sheet adaptation,
+        and graceful browser fallbacks.
+      </p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Interactive Demo Controls -->
+    <section class="card-grid" aria-labelledby="demos-heading">
+      <h2 id="demos-heading" class="section-heading">Interactive Component Demos</h2>
+
+      <!-- Demo 1: Informational / Scrollable Modal -->
+      <article class="demo-card">
+        <h3>1. Feature Overview Modal</h3>
+        <p>
+          Standard dialog with scrollable content, header/footer layout,
+          backdrop dismissal, and smooth scale-fade transitions.
+        </p>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-modal-open="info-modal"
+          aria-haspopup="dialog"
+        >
+          Open Overview Modal
+        </button>
+      </article>
+
+      <!-- Demo 2: Interactive Form Modal -->
+      <article class="demo-card">
+        <h3>2. Interactive Form Modal</h3>
+        <p>
+          Demonstrates initial focus management on the first input,
+          client-side validation, and live-region status announcements.
+        </p>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-modal-open="form-modal"
+          aria-haspopup="dialog"
+        >
+          Send Feedback
+        </button>
+      </article>
+
+      <!-- Demo 3: Alert / Confirmation Modal -->
+      <article class="demo-card">
+        <h3>3. Confirmation AlertDialog</h3>
+        <p>
+          Uses <code>role="alertdialog"</code> and disables backdrop click
+          dismissal so users make an explicit choice.
+        </p>
+        <button
+          type="button"
+          class="btn btn-danger"
+          data-modal-open="confirm-modal"
+          aria-haspopup="dialog"
+        >
+          Delete Sample Item
+        </button>
+      </article>
+
+      <!-- Demo 4: Programmatic API & Error Handling -->
+      <article class="demo-card">
+        <h3>4. Programmatic API &amp; Error Test</h3>
+        <p>
+          Trigger a modal via JavaScript API or test graceful error handling
+          when an invalid modal ID is requested.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="js-open-btn">
+            Open via JS API
+          </button>
+          <button type="button" class="btn btn-outline" id="js-error-btn">
+            Test Missing ID
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Live Event Log for testing and verification -->
+    <section class="event-log-section" aria-labelledby="log-heading">
+      <div class="log-header">
+        <h2 id="log-heading" class="section-heading">Component Event &amp; Status Log</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="clear-log-btn">
+          Clear Log
+        </button>
+      </div>
+      <div
+        id="event-log"
+        class="event-log"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+      >
+        <p class="log-entry log-info">Ready. Interact with any modal above to inspect lifecycle events.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        Built with semantic HTML5, responsive CSS3, and modular Vanilla JavaScript.
+        Press <kbd>Tab</kbd>, <kbd>Shift</kbd>+<kbd>Tab</kbd>, or <kbd>Esc</kbd> inside any modal.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: Feature Overview Modal
+       ===================================================================== -->
+  <div
+    id="info-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="info-modal-title"
+    aria-describedby="info-modal-desc"
+    hidden
+  >
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="document" tabindex="-1">
+      <header class="modal__header">
+        <h2 id="info-modal-title" class="modal__title">Design System Architecture</h2>
+        <button
+          type="button"
+          class="modal__close"
+          data-modal-close
+          aria-label="Close Design System Architecture modal"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </header>
+      <div id="info-modal-desc" class="modal__body">
+        <p>
+          This modal component is engineered to be lightweight, accessible, and
+          easy to drop into any web project without external libraries.
+        </p>
+        <h4>Key Capabilities</h4>
+        <ul>
+          <li><strong>Focus Trapping:</strong> Keyboard focus cycles strictly within visible interactive elements inside the dialog.</li>
+          <li><strong>Focus Restoration:</strong> Closing the modal returns focus to the exact button that opened it.</li>
+          <li><strong>Scroll Locking:</strong> Background page scrolling is prevented while the modal is active.</li>
+          <li><strong>Responsive Adaptation:</strong> Automatically shifts to a mobile-friendly bottom-sheet layout on narrow viewports.</li>
+          <li><strong>Browser Fallbacks:</strong> Works cleanly even without <code>backdrop-filter</code>, CSS variables, or <code>prefers-reduced-motion</code> support.</li>
+        </ul>
+        <p>
+          Try pressing <kbd>Tab</kbd> repeatedly to verify that focus wraps from
+          the bottom action buttons back to the close button at the top.
+        </p>
+      </div>
+      <footer class="modal__footer">
+        <button type="button" class="btn btn-outline" data-modal-close>
+          Close
+        </button>
+        <button type="button" class="btn btn-primary" data-modal-close>
+          Got It
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: Interactive Form Modal
+       ===================================================================== -->
+  <div
+    id="form-modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="form-modal-title"
+    aria-describedby="form-modal-desc"
+    hidden
+  >
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="document" tabindex="-1">
+      <header class="modal__header">
+        <h2 id="form-modal-title" class="modal__title">Share Your Feedback</h2>
+        <button
+          type="button"
+          class="modal__close"
+          data-modal-close
+          aria-label="Close Share Your Feedback modal"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </header>
+      <form id="feedback-form" novalidate>
+        <div class="modal__body">
+          <p id="form-modal-desc">
+            Tell us how this component performs in your browser. Required fields are marked with *.
+          </p>
+
+          <div class="form-group">
+            <label for="feedback-name">Full Name <span aria-hidden="true">*</span></label>
+            <input
+              id="feedback-name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="e.g. Alex Rivera"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="feedback-email">Email Address <span aria-hidden="true">*</span></label>
+            <input
+              id="feedback-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="alex@example.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="feedback-message">Message <span aria-hidden="true">*</span></label>
+            <textarea
+              id="feedback-message"
+              name="message"
+              rows="3"
+              required
+              placeholder="Share your thoughts..."
+            ></textarea>
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+        </div>
+        <footer class="modal__footer">
+          <button type="button" class="btn btn-outline" data-modal-close>
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Submit Feedback
+          </button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: Confirmation AlertDialog (Static Backdrop)
+       ===================================================================== -->
+  <div
+    id="confirm-modal"
+    class="modal modal--sm"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="confirm-modal-title"
+    aria-describedby="confirm-modal-desc"
+    data-static-backdrop="true"
+    hidden
+  >
+    <div class="modal__backdrop"></div>
+    <div class="modal__dialog" role="document" tabindex="-1">
+      <header class="modal__header">
+        <h2 id="confirm-modal-title" class="modal__title">Confirm Deletion</h2>
+        <button
+          type="button"
+          class="modal__close"
+          data-modal-close
+          aria-label="Close Confirm Deletion dialog"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </header>
+      <div id="confirm-modal-desc" class="modal__body">
+        <p>
+          Are you sure you want to delete <strong>Project_Archive_v2.zip</strong>?
+          This action cannot be undone.
+        </p>
+        <p class="muted-note">
+          Note: Clicking outside this dialog will not close it because
+          <code>data-static-backdrop="true"</code> is enabled.
+        </p>
+      </div>
+      <footer class="modal__footer">
+        <button type="button" class="btn btn-outline" data-modal-close>
+          Keep Item
+        </button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">
+          Yes, Delete
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/modal.js"></script>
+  <script src="js/demo.js"></script>
+</body>
+</html>
